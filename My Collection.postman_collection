@@ -1,0 +1,160 @@
+{
+  "info": {
+    "_postman_id": "a5d4a7b9-b3f2-458e-bb7b-b7131efe9434",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54380668",
+    "_collection_link": "https://go.postman.co/collection/54380668-a5d4a7b9-b3f2-458e-bb7b-b7131efe9434?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random_name = pm.variables.replaceIn('{{$randomFullName}}');\r",
+              "\r",
+              "pm.collectionVariables.set(\"Col_Req_Name\", random_name);\r",
+              "\r",
+              "var random_job = pm.variables.replaceIn('{{$randomJobType}}');\r",
+              "\r",
+              "pm.collectionVariables.set(\"Col_Req_Job\", random_job);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code Validation",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Request Body",
+              "var requestBody = pm.request.body.raw;",
+              "requestBody = JSON.parse(requestBody);",
+              "",
+              "var req_name = requestBody.name;",
+              "var req_job = requestBody.job;",
+              "",
+              "// Response Body",
+              "var responseBody = pm.response.json();",
+              "",
+              "var res_name = responseBody.name;",
+              "var res_job = responseBody.job;",
+              "var res_id = responseBody.id;",
+              "",
+              "// Validations",
+              "pm.test(\"Response body parameter : Name\", function () {",
+              "    pm.expect(res_name).to.eql(req_name);",
+              "});",
+              "",
+              "pm.test(\"Response body parameter : Job\", function () {",
+              "    pm.expect(res_job).to.eql(req_job);",
+              "});",
+              "",
+              "pm.test(\"Response body parameter : Id\", function () {",
+              "    pm.expect(parseInt(res_id)).to.greaterThan(0);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{Col_Req_Name}}\",\n  \"job\": \"{{Col_Req_Job}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "Col_Req_Name",
+      "value": ""
+    },
+    {
+      "key": "Col_Req_Job",
+      "value": ""
+    }
+  ]
+}
